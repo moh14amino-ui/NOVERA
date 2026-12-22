@@ -1,0 +1,217 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSeller() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'moh14amino@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprints
+    function isValidImageUrl(url) {
+      return url is string && url.size() >= 1 && url.size() <= 2048 && url.matches('^(https?://|/assets/).+');
+    }
+
+    function isValidOptionalImageUrl(data, field) {
+      return !(field in data) || data[field] == '' || isValidImageUrl(data[field]);
+    }
+
+    function isValidProduct(data) {
+      return (
+        data.numericId is int && data.numericId >= 1 && data.numericId <= 999999999999999 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.sub is string && data.sub.size() >= 1 && data.sub.size() <= 240 &&
+        data.price is number && data.price >= 0 && data.price <= 10000000 &&
+        isValidImageUrl(data.img) &&
+        isValidOptionalImageUrl(data, 'side') &&
+        isValidOptionalImageUrl(data, 'back') &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() <= 40)) &&
+        data.category in ['jackets', 'hoodies', 'shirts', 'bottoms'] &&
+        data.stock is int && data.stock >= 0 && data.stock <= 100000 &&
+        data.isBestSeller is bool &&
+        data.isNewArrival is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+        data.updatedBy == request.auth.uid
+      );
+    }
+
+    function isValidProductCreate(data) {
+      return (
+        data.keys().hasAll([
+          'numericId', 'name', 'sub', 'price', 'img', 'category',
+          'stock', 'isBestSeller', 'isNewArrival', 'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'numericId', 'name', 'sub', 'price', 'img', 'side', 'back', 'badge',
+          'category', 'stock', 'isBestSeller', 'isNewArrival', 'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        isValidProduct(data) &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time
+      );
+    }
+
+    function isValidOrderItem(item) {
+      return (
+        item is map &&
+        item.keys().hasAll(['productId', 'name', 'size', 'qty', 'price', 'img']) &&
+        item.keys().hasOnly(['productId', 'name', 'size', 'qty', 'price', 'img']) &&
+        item.productId is int && item.productId >= 1 && item.productId <= 999999999999999 &&
+        item.name is string && item.name.size() >= 1 && item.name.size() <= 100 &&
+        item.size is string && item.size.size() >= 1 && item.size.size() <= 32 &&
+        item.qty is int && item.qty >= 1 && item.qty <= 50 &&
+        item.price is number && item.price >= 0 && item.price <= 10000000 &&
+        isValidImageUrl(item.img)
+      );
+    }
+
+    function isValidOrder(data) {
+      return (
+        data.orderRef is string && data.orderRef.size() >= 2 && data.orderRef.size() <= 24 && data.orderRef.matches('^#[A-Z0-9\\-]+$') &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+        data.wilaya is string && data.wilaya.size() >= 2 && data.wilaya.size() <= 80 &&
+        data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20 && data.phone.matches('^[0-9+\\s\\-]+$') &&
+        data.deliveryType in ['desk', 'home'] &&
+        data.status in ['pending', 'confirmed', 'shipping', 'delivered', 'cancelled'] &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 20 &&
+        isValidOrderItem(data.items[0]) &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 200 &&
+        data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000000 &&
+        ((data.deliveryType == 'desk' && data.deliveryFee == 400) || (data.deliveryType == 'home' && data.deliveryFee == 600)) &&
+        data.total is number && data.total == data.subtotal + data.deliveryFee &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp
+      );
+    }
+
+    function isValidOrderCreate(data) {
+      return (
+        data.keys().hasAll([
+          'orderRef', 'customerName', 'wilaya', 'phone', 'deliveryType',
+          'status', 'items', 'itemCount', 'subtotal', 'deliveryFee', 'total',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderRef', 'customerName', 'wilaya', 'phone', 'deliveryType',
+          'status', 'items', 'itemCount', 'subtotal', 'deliveryFee', 'total',
+          'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOrder(data) &&
+        data.status == 'pending' &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time
+      );
+    }
+
+    function isValidAdmin(data) {
+      return (
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+        data.role in ['seller', 'owner'] &&
+        data.createdAt is timestamp
+      );
+    }
+
+    // Products: Public read for storefront; seller-only write
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isSeller() && isValidId(productId) && isValidProductCreate(incoming());
+      allow update: if (
+        isSeller() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().numericId == existing().numericId &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['stock', 'updatedAt', 'updatedBy']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'sub', 'price', 'img', 'side', 'back', 'badge',
+            'category', 'stock', 'isBestSeller', 'isNewArrival', 'updatedAt', 'updatedBy'
+          ])
+        )
+      );
+      allow delete: if isSeller() && isValidId(productId);
+    }
+
+    // Orders: Public COD submission with strict validation; seller-only PII read/manage
+    match /orders/{orderId} {
+      allow get: if isSeller() && isValidId(orderId);
+      allow list: if isSeller();
+      allow create: if isValidId(orderId) && isValidOrderCreate(incoming());
+      allow update: if (
+        isSeller() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().orderRef == existing().orderRef &&
+        incoming().customerName == existing().customerName &&
+        incoming().wilaya == existing().wilaya &&
+        incoming().phone == existing().phone &&
+        incoming().deliveryType == existing().deliveryType &&
+        incoming().items == existing().items &&
+        incoming().itemCount == existing().itemCount &&
+        incoming().subtotal == existing().subtotal &&
+        incoming().deliveryFee == existing().deliveryFee &&
+        incoming().total == existing().total &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+      );
+      allow delete: if isSeller() && isValidId(orderId);
+    }
+
+    // Admins: Seller roster for RBAC
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isSeller() || (isSignedIn() && request.auth.uid == userId));
+      allow list: if isSeller();
+      allow create: if (
+        isSeller() &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['email', 'role', 'createdAt']) &&
+        incoming().keys().hasOnly(['email', 'displayName', 'role', 'createdAt']) &&
+        isValidAdmin(incoming()) &&
+        incoming().createdAt == request.time
+      );
+      allow update: if (
+        isSeller() &&
+        isValidId(userId) &&
+        isValidAdmin(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role'])
+      );
+      allow delete: if isSeller() && isValidId(userId);
+    }
+  }
+}

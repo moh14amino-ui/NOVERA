@@ -1,0 +1,373 @@
+import type {
+  CartItem,
+  CategorySlide,
+  CollectionFilter,
+  Outfit,
+  Product,
+  RoutePath,
+  SizeOption,
+} from '../types';
+
+export const SIZE_OPTIONS: SizeOption[] = ['S', 'M', 'L', 'XL'];
+
+export const PROMO_CAPSULE_IMAGE =
+  'https://lh3.googleusercontent.com/aida/ALJJyrDhMg9SWFBZqqr26O-0B6Piz1Ell2igKsJIlQAwMik9rnQIfOKzRKImV6RBOtrK1QbJGp9_rVhciWRedJpk1GuCe97p6PVMroasGTFfYZ6hYGGSI4_6mFU2CG2Tx1NSqGtHYrUZHMoe39BvG1Id88Rnrs05FvRW2s3ZqTuqcw_Reud0sxtX8qPoe99nHOAWrKkKbka-6bNC-_gM0HEwMMYg46gzW6V1M_JPlbmI2YO6eLuX__nNMvDgwVeecYQSDQ';
+
+export const CATEGORY_SLIDES: CategorySlide[] = [
+  {
+    id: 'collection',
+    title: 'COLLECTION',
+    cta: 'SEE COLLECTION',
+    route: '/collection/all',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoJUgFGIfBQOeHA4YUQcvbpIDnp_9hpf0hHXCLzxxwsLHorjZoEUrzhTMGfEc5ptCtaSM9gyTuWAhFhZblugWKwb7jvsyBBdchcQgApqxuxDd-nj4ruAIRWqQ4t7IudIrSeJD4NT4rCA1WtxjynLyzrrsGA7-XIVmTT-gKrqKpm1oADJmNai1zH5g4rZaNv9BQgcra7jz5g59dllrCgeoVyQi-x68BHdgbLhJij_vY34bj5BRrzbX6gpTRWh1hIgetm7kmiJT0SrWcbuWA5g',
+    alt: 'NOVERA street style collection on matte black mannequin',
+    bgClassName: 'bg-dark-surface-container text-dark-on-surface',
+  },
+  {
+    id: 'outfit',
+    title: 'OUTFIT',
+    cta: 'SHOP OUTFITS',
+    route: '/outfit',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA331UTdoXxbnlCjKDQOulo7kxsyBNzBkbADgdrQO7OQ8KUKU26irWJ2Sux2DyPyqgidLAKtyOBwuuO8kKg8Fbo4_oNQATsnTZJjDEG7KT64THzn6FOrTb2tcbtTNvc2Et2U6_m_Iu6Q5Zr4tOEDBRI8JwPoOlC7u3uEWVa9caYCMwXx0CatrJLvIOguKtET4-gJEW3nUnXp8Wwn5tl1jkDmFqJ-UVw0BVT4LhS0vwySkOO8e9Xp2AZmUMj-yamdU6T5Q',
+    alt: 'NOVERA full street style outfit on matte black mannequin',
+    bgClassName: 'bg-dark-surface-container text-dark-on-surface',
+  },
+  {
+    id: 'new-arrivals',
+    title: 'NEW ARRIVALS',
+    cta: 'EXPLORE NEW',
+    route: '/new-arrivals',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDQ1PzWSbseq8z1PC1bPM23Wg8CzJTK8Slikxv3jvFE-ZEUSRI1FaHtY73nLtb5R1nzt8LyUNUk0jLff_WBwAc9BYC36VSQp_AxmCpfmzZq7pRw_KP_ow-uMyTIbtl9iLxOhK65d94TR-UJdKuZ3c3itMUXby7NbaGAEfX7K_jpGrdd-5suOgZ873uw8x5v6vBTRE4AhsqF6PPnL--ypDZpSVPl27ZyfVw6zHdWc7sSMsenQtZVo8m1F5LBeal7_g',
+    alt: 'NOVERA new arrivals on matte black mannequin',
+    bgClassName: 'bg-slate-blue text-on-slate-blue',
+  },
+  {
+    id: 'best-sellers',
+    title: 'BEST SELLERS',
+    cta: 'SHOP ALL',
+    route: '/best-sellers',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDCgOI9c41lzchEF0xKgOEXDUn_xu9Hts0KYBhMk-xmZjsYU0z_UX1_lw6RTOb4oOGSDz_6I8F-lWmDpjjWePg0uTxbj0YBXquIyqhBWlq9FOaoz34i97AhN8SHmWFrBUK7ncW3741t-EFQudZqg0wH5aW0V7agVuiFprlmqRIAqYYobpRl0quDR7SQoqZJwCPMXHdG6R1yhGgIU__1Fe9q3pMIdJUI154tULRRajKkA8HLbBaCMzv4b_j8DqN5fZqDCxhWkDU',
+    alt: 'NOVERA best sellers on matte black mannequin',
+    bgClassName: 'bg-dark-surface-container text-dark-on-surface',
+  },
+];
+
+export const ALL_PRODUCTS: Product[] = [
+  {
+    id: 1,
+    name: 'Nike Leather Bomber',
+    sub: 'جلد فاخر مع أكمام محبوكة وغطاء رأس',
+    price: 17500,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDft8FEDAeCy00p-LhSPu2hQqnnSb7EJ9NmA5BXpQUQR8Jb3NQ8cjiO_E-6LwnqCrmM2k91lFqbWOFbGI1LOo7QxK8vKT89vzsPsHQ0LZerukaUa7pnp9fjsZe1j-lcjipsKfGTTL1AVE9MQxzd4WUJ18WhF6X-BsQVsbFPLVp4Q6U214PSoLTbo-e-cFAtX5GAa8HfCg4OHwE_OKtstHGUUfA71YYrp8l-ASwCjU3oV4cV8bI-PktOOMaCQGdnNJTXh9eUhgbo1Rpn',
+    badge: 'الأكثر مبيعاً',
+    category: 'jackets',
+    imgClassName: 'object-[50%_55%] scale-[1.08] origin-[50%_55%]',
+    isBestSeller: true,
+  },
+  {
+    id: 2,
+    name: 'Adidas Black Joggers',
+    sub: 'رباط أبيض وتطريز ذهبي دقيق بقصة مريحة',
+    price: 7800,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCziP2jp4KSE5ovDZyfySLVS0F8oPDe6kswqGDYql07f_W6fGI8cvSo-SY5EQOhBbzrlH7Qm8h08M0RfxUbXuIGdXxvTJj62TivhA8iNOJcdj4WZg7djKdjRdehHWTFgddLd3lOhwMTaQeI4XJjiwQSb-LpeGWReNFvkyFbgSEzdjaQUw73azyiAYJaRlak_J8b-B1aGCTVkix2Vj2E--4_c8ckHttjxowoPsXL9OK9_-zM1mkAgq2nGTmBDTBAtQohuOIy2xw',
+    category: 'bottoms',
+    isBestSeller: true,
+  },
+  {
+    id: 3,
+    name: 'Adidas Cream Puffer',
+    sub: 'تصميم دافئ بأزرار مطفية وجيوب بسحاب',
+    price: 15500,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDLsdmiPjSBfynRE77WMYg_a_ky2mc1Ujm3qbrVxK-rcP46qYdzOQuHApVKbLg3ftRNJkJ8mOyrZbhnblB2Ojp-LGgq3B-5LpCpPea7Ipl3t4iBm5qU8M1rszljqquGxZb-XvZsbHnnIWlhHo3tOEY4Qpm0wGM8mVv1FwJXim7SejFsz3diSADYmgA0RTsd69C5oCmfnVPizdNW1PQkhxRDpfcxjLpdbTOO7_kb2i1ha-dKusr3cmcVMcrFrFG_S2TzstoG8w',
+    category: 'jackets',
+    isBestSeller: true,
+  },
+  {
+    id: 4,
+    name: 'Adidas Knit Cardigan',
+    sub: 'ياقة كلاسيكية وجيوب أمامية بخامة ناعمة',
+    price: 11000,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDWHU7Bu1VQLETgIkZKDb0nMqGNBtGmH3uxenV6uLxZrqo-2LgMyZkUck05XxW2SlZ-PYpYNSua9cCHVyu-RHg-S6DfERmJa0caKPbbhjNaPae7Augc1gFbMbJzjVrZzFMcOmQn-0cBCs6zP-fKkmJhrCvqNMdGDQ2CT4hJn-FN-EI429w16Xl31HvmCUJcqgeP95KbJinDSQqb7TbEp3yhrt9YuZPpoHf91nBMWGWCvGNPPZxaP339DeJjQBdt0QNmtpvBmeZDKOAr',
+    badge: 'جديد',
+    category: 'hoodies',
+    isNewArrival: true,
+  },
+  {
+    id: 5,
+    name: 'Nike Cocoa Polo',
+    sub: 'قميص محبوك بنسيج بارز وقصة مريحة',
+    price: 9800,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfD9xaVsnIBSUBK5VAcqE6AoWh7zbkV6DY8uTRb30QcRYPkx5yF_AfqvpvtWPZ5shUG0yMx9LfCW_WkCeHnzcQ0pPwDQNZ6FUvQdkFzpqrO7rCHIe2zPU0kB6lP4DrdDMHwiWphlJQTGRNWBfgm4ftuQg9DZMjptRXczcgmK9W0JJCJwrZ8Kj42ad2PIPefCLSBUC-uYfIymfPGav5908FT7VhdISG-so_ZC2MUyz3i6WC_1irN2nxARXykq_3SfrjSaWnNLlGiQg',
+    side: 'https://lh3.googleusercontent.com/aida/ALJJyrC471RNKlxfeq-5g5dQ-EolB0u6KOxaI0CRyiADR0Sb2CUk95l3f4QFG7O8C0S2oJqx0e-ACPb9KOvuTIIGhZReNSaS4ZhpuFLBKb0O1uuXROpUkpXxndl6JpIMvaTu-z8O5X1adDjdi08mM8oeH7PbTr-cU9IoA59bryMv1AQUXRQjxqnIX-OnFNd4ZpXYAKm1LpQaXLR8wkXuTmDipLpnw-5vmSgl___rWAERarIIbKhVntTrgP2nEkcS6CI',
+    back: 'https://lh3.googleusercontent.com/aida/ALJJyrC7pq3kUfyCzF7DCUFJndZYr7TWNKRgQmRv1eXA9jx2f8F6ymL4kG5EPIaV59jxUy-2OFje2u5T4aBQ4QWOYHh9JwLjQkzgBTHeDYFxJ5vWzjoop2pBnLZD8V8INgZ3OtPUK9hot7nFclEV2D69Q0T6eOPckcww3jgOMmyETICIIv7AGhWSqbY2BYnWErPlD969emS0VsKeHtmh07azrYlhGWL85clyRc0Piz28o2GKDyRhROV9psN11rQJ7Lc',
+    badge: 'مميز',
+    category: 'shirts',
+    isNewArrival: true,
+  },
+  {
+    id: 6,
+    name: 'Nike Zip Hoodie',
+    sub: 'قطن ثقيل عالي الجودة بسحاب معدني',
+    price: 8900,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA_Mur26hwLxbsx-w9qfZCd-LSp7SNkffyeTYXTAnMunDYkPDl2JGLXOptdivvdUarwDL-SwNsOxRis_jTQ2o4wrm_Ij9Np9v-p2L5GOFTavKxS80JJa61WMWmZLMB9QfSYyWJxgiJ86HXATpGG-kWWAlks0sIrpu_hCWhJEK6-UQ4RCblB-X5eKG09cEO7I5Q_md6l_oSUezSXd9PMOLYPzbWeUDljr8a99thdUsyFUKa29d7zhjdbc8dUyedQL30BaBk4BfT4xtGa',
+    badge: 'جديد',
+    category: 'hoodies',
+    isNewArrival: true,
+  },
+  {
+    id: 8,
+    name: 'Adidas Oversized Tee',
+    sub: 'تيشيرت فحمي قطن عضوي 300gsm',
+    price: 4800,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrC5WWZp65V8TfPrDiuEJ9KDSoQepMHgu_fR4yhyjRJA7rXQtRQB_dsMuLlHl4bERPhZAl1qwJ-KM_pQn7mtcebxlc1KPCrUKNa5Eap7fkdWqcGhoOKGllWJjNNkR8CsHRGaL8qLdmuCCyMfIWKP9YaPswjzbloPTK4-3AvN4tVK39l0PMXkxPnJttZKglwCMcpA4wTf-ewwwb6qZTgUc0TrCIx4zPoOiNes4lfQFj5Bb3fzz08BRMJfmvy1gNbdQ5RziXfKT8BOxg',
+    side: 'https://lh3.googleusercontent.com/aida/ALJJyrDcm16B1mGnECe48N73dGTBf6--GKAY2FIX35rHrVch1j37bFko7kAFPO8Kmd_zALdsceulKhF1qmrfpWY7lDBpFwXeVyN7W_ukwN-3Ut-LkvCOii00QccP3Zp6hwEfcTC-ZwHweoY0dd9el37hbIOOjdXSLIdIUyBLWVJl4Cl2iKfWhIocqaBy54r483LT3Gu23ddvPch8qqjCEFybis9935Uv3FKDs_-COomJiEqYHF3NfavCyKNFYgs1q2Y',
+    back: 'https://lh3.googleusercontent.com/aida/ALJJyrBjSWRlNMnzmPuA0Me2WJDzJbxYz95uSHYhHxQEaA4aM42u14JwftXEc8mbRmPsYfjvfY54qKN3uNoSD5C0IYCDUk5b-VBfejNZRWl8Xmhflil9uMPg3BcPRgIhIqum89Le76ALFhcB9HtFB5E6626b-3BbA7lLUhWZjAxgQ0-EF6dhb-tt9FPzOpt3ACRN5saGU61YJlZ1yQztRgt9cTYhfntsuZ8yFVqV24EqNmwYpUq4JfVdzwa1l5IoAiE',
+    category: 'shirts',
+  },
+  {
+    id: 10,
+    name: 'Adidas Linen Shirt',
+    sub: 'أوفرشيرت كتان أبيض بجيوب صدر',
+    price: 9500,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMk2ZU7vLIyxoxO3pWC5sdSohVuJrm3_WDJxo_1Tk9H1a8-lBhYXO28ydNJ0HyHkQ4_P5F277kttVwjcqSfHixLzG7fB4g1JpIFVd9xl8j56oJ3xcI9caf7l_daYfqpVmwrlVdtsq1jmZUwFf91-_9tHahsjYhlPJ6HCBxGMzWV7nR2orMFJgbR6grZ1ejbT4Bim_No7IH4OoIABQA_-lu9k9fUzR-25scSreC85uqbpDiFbHwJu1a9ARYkgFY3mWbi6A-Dz3K',
+    side: 'https://lh3.googleusercontent.com/aida/ALJJyrA59RndAj6dWByROrIUJh1GKnYEg4CCrsQeYj3pr_o1XpL4ZI4dmzRjo14nV5G8u90eCUWS2YJAuAugC_dxtWOJZW8_qbkJ79bO4zjM7bSuFUqfCtQRWziwKpB96lnXRMBAB3gXAKwYsqJIvhzTDzuQMxVo3yYewguYPFqdoSwUd-l85Yce38ni6AFcimmwFIdbx-D_N631DFLmig6sQDuFkl3H8yzdv8nh2odOqh1Rt4MpscysvOO9fYc8sg',
+    back: 'https://lh3.googleusercontent.com/aida/ALJJyrD99_2aHufLGXTOKXb9K7w0DaJo-fM12v_s-B_8ks0yCJOE1fVKm77TDEdcnkPdbneBZ9eYWc12558hEnE3vXR7ZmIyBnSnF7uw0Zpf2PrTIvB5tXA4DCAu6okCJAcVsvFeR-J7D4ivzIMzONl6pHAo59PHmOHaKyc7KhBnk53uXs4drmnUo9wlbxJ8znc01MIDBH8o_fMxti2gfgBvRHbmYi-oqzXL0qhXETjQnEyMStezFuOF33gnmmNvXNc',
+    category: 'shirts',
+  },
+  {
+    id: 13,
+    name: 'Nike Mockneck Crew',
+    sub: 'سويت شيرت بياقة مرتفعة وخامة قطنية ناعمة',
+    price: 7400,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJwJLbU-WPKrpZnsMTEWq7oXHWjzZnLVN0r14AUaYp8sBNUK79FA4JYkXPnAAdco0GbclTQPxubqyuh9QwmlKDLljx_lmqdVcc_emBaH7sft_y-AJcSCYGJNbXeWsz3gSH_T06GLw-ZCVX30yqgqwG3nP54mBMXoeWpF5WsUls0xikyCG3_6CRwLdqH7ImMXiSL2byWzaT0hjJVZxmexLOf--oBLZ1VDG_MhHPJqStZFuH1F7_U3ecdPKiGuSdM57howl7gViE4V77wOU',
+    category: 'hoodies',
+  },
+  {
+    id: 14,
+    name: 'Nike Corduroy Pants',
+    sub: 'بنطال كوردروي مريح بقصة مستقيمة',
+    price: 9200,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3o2gYmXO-ZT-8TCtVjcFWbQxxIDuY6TerRZ80Hf7dcOOn1inXizllPbschkAzHssUVwEroBeH-8Cg4ug8bkEE9aLc9tGyprZc7RjgInAXVt6FZ0XLXPcwx4o3x4nP-QVyUxFURbeX4D__eS4fcAsKk4ybkn_5cCludeBPzCM91p6HEOVRQZO3UhTbgQ6FeXRrmYTDP_JUG1atm8zr5Oeaqr_Bff-ub4pt0idRXZN7PTeDwzoofQtTKA5iz97pxgGeI6lePjCI',
+    category: 'bottoms',
+  },
+  {
+    id: 15,
+    name: 'Nike Knit Polo',
+    sub: 'بولو محبوك أسود بياقة مفتوحة ناعمة',
+    price: 8200,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCQXcUlmB0YfDzWT_qaGinc7KcxdNQjjedyZYhEFTcUXsXJvJwVPgxCMA1gk7UYQdQCorxzBXj0W4pygvYJT4frujK93R4POauwXvTW2cDqRMHi70O7-gbZ90JopOrq6wygGqaEr7bxmGy2YDRDyyDRoyA_qmEpdpKAzpskTbeiNQZY8REo4WTPrMuG5uIsOKvO1CmAEEt2d6ZtpeGa6BD2FEiN7yyiZJAnH7J81eNcm9_U1EUOylM78chaqQbvddh',
+    side: 'https://lh3.googleusercontent.com/aida/ALJJyrAiZ4lAy58JMDCTyAVBJCry3C9ipa5M2lsDuGPPq_TuaL0Yn-1Yb7A2GYZJPabhaNFN50fMRvFP5X5NEk4pY--XOq8z7vrRP-2Nnb93Nb7TZXZp4o8ZNT4bU_sBS0JqeyeyW9E47taxzeRmXD9cDMt28uAAFB-_yBac0WO8uzGbzKF5hS5cTFxQtj7hx_c0ZPs86U4ddYzwRTibgW8-mEo3XrQ2PyuChL59GZjJJEmzUan0iZVlKOtrAYGG544',
+    back: 'https://lh3.googleusercontent.com/aida/ALJJyrDguMfSn3OGHdYChC68OnEeaUJdKR9xt0VJFdT9-CMY_SqBVaRWwV5GlKdhV3-31JAVcIzBYPdgDF3g-3260VmAaIlMbF2CZRAOpidhD0wd0L8p7hdvzoXPP0EMrbnESmxDq0oXM44IO6uZEwNH9Zy0XnU4EAGLhtTrKJVvJH355zNlfk0tNMjC2CKsWcAHe4Skie9_pZoj1Xz6N2PjjHuCb3JhyHuaHltmCs7mtp2PHJ5SB9IRXpxkEzFtbQ',
+    category: 'shirts',
+  },
+];
+
+export const COLLECTION_CATEGORIES: {
+  key: CollectionFilter;
+  route: RoutePath;
+  labelAr: string;
+  titleEn: string;
+  subtitleAr?: string;
+}[] = [
+  { key: 'all', route: '/collection/all', labelAr: 'الكل', titleEn: 'ALL COLLECTION', subtitleAr: 'جميع قطع NOVERA في مكان واحد.' },
+  { key: 'jackets', route: '/collection/jackets', labelAr: 'الجاكيتات', titleEn: 'JACKETS' },
+  { key: 'hoodies', route: '/collection/hoodies', labelAr: 'الهوديز والكنزات', titleEn: 'HOODIES & KNITS' },
+  { key: 'shirts', route: '/collection/shirts', labelAr: 'القمصان والتيشيرتات', titleEn: 'SHIRTS & TEES' },
+  { key: 'bottoms', route: '/collection/bottoms', labelAr: 'البناطيل', titleEn: 'BOTTOMS' },
+];
+
+export const OUTFITS: Outfit[] = [
+  {
+    id: 1,
+    name: 'Nike Street Look',
+    sub: 'سترة عصرية + تيشيرت أبيض + بنطال رياضي أسود',
+    modalSub: 'تشكيلة متكاملة من الكولاكسيون: سترة + قميص + بنطال',
+    price: 22100,
+    badge: 'إطلالة كاملة',
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrA331UTdoXxbnlCjKDQOulo7kxsyBNzBkbADgdrQO7OQ8KUKU26irWJ2Sux2DyPyqgidLAKtyOBwuuO8kKg8Fbo4_oNQATsnTZJjDEG7KT64THzn6FOrTb2tcbtTNvc2Et2U6_m_Iu6Q5Zr4tOEDBRI8JwPoOlC7u3uEWVa9caYCMwXx0CatrJLvIOguKtET4-gJEW3nUnXp8Wwn5tl1jkDmFqJ-UVw0BVT4LhS0vwySkOO8e9Xp2AZmUMj-yamdU6T5Q',
+    imgClassName: 'object-top',
+    pieces: [
+      {
+        role: 'السترة',
+        name: 'Adidas Linen Shirt',
+        price: 9500,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMk2ZU7vLIyxoxO3pWC5sdSohVuJrm3_WDJxo_1Tk9H1a8-lBhYXO28ydNJ0HyHkQ4_P5F277kttVwjcqSfHixLzG7fB4g1JpIFVd9xl8j56oJ3xcI9caf7l_daYfqpVmwrlVdtsq1jmZUwFf91-_9tHahsjYhlPJ6HCBxGMzWV7nR2orMFJgbR6grZ1ejbT4Bim_No7IH4OoIABQA_-lu9k9fUzR-25scSreC85uqbpDiFbHwJu1a9ARYkgFY3mWbi6A-Dz3K',
+      },
+      {
+        role: 'القميص',
+        name: 'Adidas Oversized Tee',
+        price: 4800,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrC5WWZp65V8TfPrDiuEJ9KDSoQepMHgu_fR4yhyjRJA7rXQtRQB_dsMuLlHl4bERPhZAl1qwJ-KM_pQn7mtcebxlc1KPCrUKNa5Eap7fkdWqcGhoOKGllWJjNNkR8CsHRGaL8qLdmuCCyMfIWKP9YaPswjzbloPTK4-3AvN4tVK39l0PMXkxPnJttZKglwCMcpA4wTf-ewwwb6qZTgUc0TrCIx4zPoOiNes4lfQFj5Bb3fzz08BRMJfmvy1gNbdQ5RziXfKT8BOxg',
+      },
+      {
+        role: 'السروال',
+        name: 'Adidas Black Joggers',
+        price: 7800,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCziP2jp4KSE5ovDZyfySLVS0F8oPDe6kswqGDYql07f_W6fGI8cvSo-SY5EQOhBbzrlH7Qm8h08M0RfxUbXuIGdXxvTJj62TivhA8iNOJcdj4WZg7djKdjRdehHWTFgddLd3lOhwMTaQeI4XJjiwQSb-LpeGWReNFvkyFbgSEzdjaQUw73azyiAYJaRlak_J8b-B1aGCTVkix2Vj2E--4_c8ckHttjxowoPsXL9OK9_-zM1mkAgq2nGTmBDTBAtQohuOIy2xw',
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Adidas Winter Set',
+    sub: 'جاكيت بافر كريمي + سويت شيرت + بنطال كوردروي',
+    modalSub: 'تشكيلة شتوية من الكولاكسيون: بافر + سويت شيرت + بنطال',
+    price: 32100,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDLsdmiPjSBfynRE77WMYg_a_ky2mc1Ujm3qbrVxK-rcP46qYdzOQuHApVKbLg3ftRNJkJ8mOyrZbhnblB2Ojp-LGgq3B-5LpCpPea7Ipl3t4iBm5qU8M1rszljqquGxZb-XvZsbHnnIWlhHo3tOEY4Qpm0wGM8mVv1FwJXim7SejFsz3diSADYmgA0RTsd69C5oCmfnVPizdNW1PQkhxRDpfcxjLpdbTOO7_kb2i1ha-dKusr3cmcVMcrFrFG_S2TzstoG8w',
+    pieces: [
+      {
+        role: 'السترة',
+        name: 'Adidas Cream Puffer',
+        price: 15500,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDLsdmiPjSBfynRE77WMYg_a_ky2mc1Ujm3qbrVxK-rcP46qYdzOQuHApVKbLg3ftRNJkJ8mOyrZbhnblB2Ojp-LGgq3B-5LpCpPea7Ipl3t4iBm5qU8M1rszljqquGxZb-XvZsbHnnIWlhHo3tOEY4Qpm0wGM8mVv1FwJXim7SejFsz3diSADYmgA0RTsd69C5oCmfnVPizdNW1PQkhxRDpfcxjLpdbTOO7_kb2i1ha-dKusr3cmcVMcrFrFG_S2TzstoG8w',
+      },
+      {
+        role: 'القميص',
+        name: 'Nike Mockneck Crew',
+        price: 7400,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJwJLbU-WPKrpZnsMTEWq7oXHWjzZnLVN0r14AUaYp8sBNUK79FA4JYkXPnAAdco0GbclTQPxubqyuh9QwmlKDLljx_lmqdVcc_emBaH7sft_y-AJcSCYGJNbXeWsz3gSH_T06GLw-ZCVX30yqgqwG3nP54mBMXoeWpF5WsUls0xikyCG3_6CRwLdqH7ImMXiSL2byWzaT0hjJVZxmexLOf--oBLZ1VDG_MhHPJqStZFuH1F7_U3ecdPKiGuSdM57howl7gViE4V77wOU',
+      },
+      {
+        role: 'السروال',
+        name: 'Nike Corduroy Pants',
+        price: 9200,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3o2gYmXO-ZT-8TCtVjcFWbQxxIDuY6TerRZ80Hf7dcOOn1inXizllPbschkAzHssUVwEroBeH-8Cg4ug8bkEE9aLc9tGyprZc7RjgInAXVt6FZ0XLXPcwx4o3x4nP-QVyUxFURbeX4D__eS4fcAsKk4ybkn_5cCludeBPzCM91p6HEOVRQZO3UhTbgQ6FeXRrmYTDP_JUG1atm8zr5Oeaqr_Bff-ub4pt0idRXZN7PTeDwzoofQtTKA5iz97pxgGeI6lePjCI',
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Nike Daily Fit',
+    sub: 'كارديغان محبوك كريمي + بنطال رياضي أسود',
+    modalSub: 'تشكيلة يومية من الكولاكسيون: كارديغان + بنطال',
+    price: 18800,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDWHU7Bu1VQLETgIkZKDb0nMqGNBtGmH3uxenV6uLxZrqo-2LgMyZkUck05XxW2SlZ-PYpYNSua9cCHVyu-RHg-S6DfERmJa0caKPbbhjNaPae7Augc1gFbMbJzjVrZzFMcOmQn-0cBCs6zP-fKkmJhrCvqNMdGDQ2CT4hJn-FN-EI429w16Xl31HvmCUJcqgeP95KbJinDSQqb7TbEp3yhrt9YuZPpoHf91nBMWGWCvGNPPZxaP339DeJjQBdt0QNmtpvBmeZDKOAr',
+    pieces: [
+      {
+        role: 'القميص',
+        name: 'Adidas Knit Cardigan',
+        price: 11000,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDWHU7Bu1VQLETgIkZKDb0nMqGNBtGmH3uxenV6uLxZrqo-2LgMyZkUck05XxW2SlZ-PYpYNSua9cCHVyu-RHg-S6DfERmJa0caKPbbhjNaPae7Augc1gFbMbJzjVrZzFMcOmQn-0cBCs6zP-fKkmJhrCvqNMdGDQ2CT4hJn-FN-EI429w16Xl31HvmCUJcqgeP95KbJinDSQqb7TbEp3yhrt9YuZPpoHf91nBMWGWCvGNPPZxaP339DeJjQBdt0QNmtpvBmeZDKOAr',
+      },
+      {
+        role: 'السروال',
+        name: 'Adidas Black Joggers',
+        price: 7800,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCziP2jp4KSE5ovDZyfySLVS0F8oPDe6kswqGDYql07f_W6fGI8cvSo-SY5EQOhBbzrlH7Qm8h08M0RfxUbXuIGdXxvTJj62TivhA8iNOJcdj4WZg7djKdjRdehHWTFgddLd3lOhwMTaQeI4XJjiwQSb-LpeGWReNFvkyFbgSEzdjaQUw73azyiAYJaRlak_J8b-B1aGCTVkix2Vj2E--4_c8ckHttjxowoPsXL9OK9_-zM1mkAgq2nGTmBDTBAtQohuOIy2xw',
+      },
+    ],
+  },
+];
+
+export const DEFAULT_CART: CartItem[] = [
+  {
+    id: 1,
+    productId: 1,
+    name: 'Nike Leather Bomber',
+    sub: 'جاكيت بومبر بأكمام محبوكة',
+    size: 'L',
+    price: 17500,
+    qty: 1,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDft8FEDAeCy00p-LhSPu2hQqnnSb7EJ9NmA5BXpQUQR8Jb3NQ8cjiO_E-6LwnqCrmM2k91lFqbWOFbGI1LOo7QxK8vKT89vzsPsHQ0LZerukaUa7pnp9fjsZe1j-lcjipsKfGTTL1AVE9MQxzd4WUJ18WhF6X-BsQVsbFPLVp4Q6U214PSoLTbo-e-cFAtX5GAa8HfCg4OHwE_OKtstHGUUfA71YYrp8l-ASwCjU3oV4cV8bI-PktOOMaCQGdnNJTXh9eUhgbo1Rpn',
+  },
+  {
+    id: 2,
+    productId: 2,
+    name: 'Adidas Black Joggers',
+    sub: 'بنطال رياضي برباط أبيض',
+    size: 'M',
+    price: 7800,
+    qty: 1,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrCziP2jp4KSE5ovDZyfySLVS0F8oPDe6kswqGDYql07f_W6fGI8cvSo-SY5EQOhBbzrlH7Qm8h08M0RfxUbXuIGdXxvTJj62TivhA8iNOJcdj4WZg7djKdjRdehHWTFgddLd3lOhwMTaQeI4XJjiwQSb-LpeGWReNFvkyFbgSEzdjaQUw73azyiAYJaRlak_J8b-B1aGCTVkix2Vj2E--4_c8ckHttjxowoPsXL9OK9_-zM1mkAgq2nGTmBDTBAtQohuOIy2xw',
+  },
+  {
+    id: 5,
+    productId: 5,
+    name: 'Nike Cocoa Polo',
+    sub: 'قميص محبوك بنسيج بارز',
+    size: 'M',
+    price: 9800,
+    qty: 1,
+    img: 'https://lh3.googleusercontent.com/aida/ALJJyrDfD9xaVsnIBSUBK5VAcqE6AoWh7zbkV6DY8uTRb30QcRYPkx5yF_AfqvpvtWPZ5shUG0yMx9LfCW_WkCeHnzcQ0pPwDQNZ6FUvQdkFzpqrO7rCHIe2zPU0kB6lP4DrdDMHwiWphlJQTGRNWBfgm4ftuQg9DZMjptRXczcgmK9W0JJCJwrZ8Kj42ad2PIPefCLSBUC-uYfIymfPGav5908FT7VhdISG-so_ZC2MUyz3i6WC_1irN2nxARXykq_3SfrjSaWnNLlGiQg',
+  },
+];
+
+export const ALGERIA_WILAYAS: string[] = [
+  '01 - أدرار',
+  '02 - الشلف',
+  '03 - الأغواط',
+  '04 - أم البواقي',
+  '05 - باتنة',
+  '06 - بجاية',
+  '07 - بسكرة',
+  '08 - بشار',
+  '09 - البليدة',
+  '10 - البويرة',
+  '11 - تمنراست',
+  '12 - تبسة',
+  '13 - تلمسان',
+  '14 - تيارت',
+  '15 - تيزي وزو',
+  '16 - الجزائر',
+  '17 - الجلفة',
+  '18 - جيجل',
+  '19 - سطيف',
+  '20 - سعيدة',
+  '21 - سكيكدة',
+  '22 - سيدي بلعباس',
+  '23 - عنابة',
+  '24 - قالمة',
+  '25 - قسنطينة',
+  '26 - المدية',
+  '27 - مستغانم',
+  '28 - المسيلة',
+  '29 - معسكر',
+  '30 - ورقلة',
+  '31 - وهران',
+  '32 - البيض',
+  '33 - إليزي',
+  '34 - برج بوعريريج',
+  '35 - بومرداس',
+  '36 - الطارف',
+  '37 - تندوف',
+  '38 - تيسمسيلت',
+  '39 - الوادي',
+  '40 - خنشلة',
+  '41 - سوق أهراس',
+  '42 - تيبازة',
+  '43 - ميلة',
+  '44 - عين الدفلى',
+  '45 - النعامة',
+  '46 - عين تموشنت',
+  '47 - غرداية',
+  '48 - غليزان',
+  '49 - تيميمون',
+  '50 - برج باجي مختار',
+  '51 - أولاد جلال',
+  '52 - بني عباس',
+  '53 - عين صالح',
+  '54 - عين قزام',
+  '55 - تقرت',
+  '56 - جانت',
+  '57 - المغير',
+  '58 - المنيعة',
+];
+
+export const VALUE_PROPS = [
+  {
+    title: 'YOUR STYLE',
+    body: 'تصاميم رجالية عصرية تجمع بين البساطة والأناقة، لتجد القطع التي تناسب شخصيتك.',
+  },
+  {
+    title: 'EVERYDAY COMFORT',
+    body: 'ملابس مصممة لترافقك في مختلف تفاصيل يومك، بإطلالات تجمع بين الراحة والمظهر الأنيق.',
+  },
+  {
+    title: 'THE DETAILS',
+    body: 'من اختيار الألوان إلى تنسيق القطع، نهتم بالتفاصيل التي تصنع الفرق في إطلالتك.',
+  },
+];
+
+export function formatDA(amount: number): string {
+  return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')} DA`;
+}

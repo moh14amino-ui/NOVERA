@@ -1,0 +1,6 @@
+{
+  "name": "NOVERA",
+  "description": "Contemporary menswear storefront featuring curated collections, full outfits, new arrivals, best sellers, and cash-on-delivery checkout across 58 wilayas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

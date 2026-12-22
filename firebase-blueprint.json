@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A NOVERA menswear catalog item managed by the seller and publicly displayed in the storefront.",
+      "type": "object",
+      "properties": {
+        "numericId": {
+          "type": "integer",
+          "description": "Numeric identifier synchronized with storefront cart and product references."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Product display title (e.g., Nike Leather Bomber)."
+        },
+        "sub": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Arabic product subtitle or short description."
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in Algerian Dinars (DA), between 0 and 10000000."
+        },
+        "img": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^(https?://|/assets/).+",
+          "description": "Primary product image URL or local asset path."
+        },
+        "side": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Optional side angle image URL."
+        },
+        "back": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Optional back angle image URL."
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional Arabic badge label such as جديد or الأكثر مبيعاً."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["jackets", "hoodies", "shirts", "bottoms"],
+          "description": "Product catalog category."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory stock count, between 0 and 100000."
+        },
+        "isBestSeller": {
+          "type": "boolean",
+          "description": "Whether the product appears in the Best Sellers section."
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Whether the product appears in the New Arrivals section."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the seller who last created or modified the product."
+        }
+      },
+      "required": [
+        "numericId",
+        "name",
+        "sub",
+        "price",
+        "img",
+        "category",
+        "stock",
+        "isBestSeller",
+        "isNewArrival",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A cash-on-delivery customer order submitted from the storefront cart. Contains PII and is readable/modifiable only by verified sellers.",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^#[A-Z0-9-]+$",
+          "description": "Human-readable order reference code."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name (PII)."
+        },
+        "wilaya": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Selected Algerian wilaya."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\s\\-]+$",
+          "description": "Customer phone number (PII)."
+        },
+        "deliveryType": {
+          "type": "string",
+          "enum": ["desk", "home"],
+          "description": "Delivery destination type: bureau desk or home domicile."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipping", "delivered", "cancelled"],
+          "description": "Fulfillment lifecycle status."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1 to 20) of purchased line items."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total quantity of units across all line items (1 to 200)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in DA."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Delivery fee in DA (400 desk or 600 home)."
+        },
+        "total": {
+          "type": "number",
+          "description": "Grand total equal to subtotal plus deliveryFee."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional seller notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was placed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was last updated."
+        }
+      },
+      "required": [
+        "orderRef",
+        "customerName",
+        "wilaya",
+        "phone",
+        "deliveryType",
+        "status",
+        "items",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized seller account record used for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Seller Google account email."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Seller display name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["seller", "owner"],
+          "description": "Assigned seller role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when seller role was granted."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog products writable exclusively by verified sellers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer COD orders. Public create with strict schema validation; read/update/delete restricted strictly to verified sellers."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Verified seller roster for RBAC."
+    }
+  }
+}

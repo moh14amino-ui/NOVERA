@@ -1,0 +1,497 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Palette tokens from Stitch design exports */
+  --color-slate-blue: #4B677B;
+  --color-on-slate-blue: #FFFFFF;
+  --color-terracotta: #9E3B24;
+  --color-on-terracotta: #FFFFFF;
+  --color-hover-neutral: #D4D4D4;
+
+  --color-light-primary: #212121;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-secondary: #4B677B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-surface: #ECE9E2;
+  --color-light-on-surface: #1C1C18;
+  --color-light-surface-variant: #F4F0E9;
+  --color-light-on-surface-variant: #474742;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F0E9;
+  --color-light-surface-container: #E5E2DB;
+  --color-light-surface-container-high: #DEDAD2;
+  --color-light-outline: #787771;
+  --color-light-outline-variant: #C9C6C0;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  --color-dark-primary: #FFFFFF;
+  --color-dark-on-primary: #111111;
+  --color-dark-secondary: #D4D4D4;
+  --color-dark-on-secondary: #111111;
+  --color-dark-surface: #111111;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #1A1A1A;
+  --color-dark-on-surface-variant: #A3A3A3;
+  --color-dark-surface-container-lowest: #111111;
+  --color-dark-surface-container-low: #1A1A1A;
+  --color-dark-surface-container: #242424;
+  --color-dark-surface-container-high: #242424;
+  --color-dark-outline: #8C8C8C;
+  --color-dark-outline-variant: #393939;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+
+  /* Radius tokens */
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 24px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  /* Typography tokens */
+  --font-display: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-headline: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-title: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-label: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --font-wordmark: "Cinzel", serif;
+  --font-seller-serif: "Playfair Display", "Noto Naskh Arabic", Georgia, serif;
+  --font-seller-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+
+  /* Motion tokens */
+  --ease-tap-feedback: cubic-bezier(0.2, 0, 0, 1);
+  --ease-drawer-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-novera-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: #111111;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+    background-color: #111111;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Type scale utility classes matching Stitch tokens */
+.text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.3px;
+  font-weight: 500;
+}
+
+.text-headline-lg-mobile {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+  font-weight: 500;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.font-seller-serif {
+  font-family: "Playfair Display", "Noto Naskh Arabic", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-seller-sans {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 420ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: fadeSlideUp 420ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
+}
+
+.animate-enter-delay-2 {
+  animation: fadeSlideUp 420ms cubic-bezier(0.2, 0, 0, 1) 160ms both;
+}
+
+@keyframes noveraPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.novera-page-enter {
+  animation: noveraPageEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes noveraSectionRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.novera-page-enter main > section,
+.novera-page-enter main > nav {
+  animation: noveraSectionRise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.novera-page-enter main > :nth-child(1) {
+  animation-delay: 20ms;
+}
+
+.novera-page-enter main > :nth-child(2) {
+  animation-delay: 85ms;
+}
+
+.novera-page-enter main > :nth-child(3) {
+  animation-delay: 145ms;
+}
+
+.novera-page-enter main > :nth-child(4) {
+  animation-delay: 205ms;
+}
+
+@keyframes noveraCharReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(2.5px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-0.5px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes noveraCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.novera-brand-reveal {
+  display: inline-flex;
+  align-items: baseline;
+  direction: ltr;
+}
+
+.novera-brand-char {
+  display: inline-block;
+  opacity: 0;
+  animation: noveraCharReveal 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.novera-brand-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.92em;
+  margin-left: 3px;
+  background-color: currentColor;
+  vertical-align: -0.07em;
+  border-radius: 1px;
+}
+
+.novera-brand-caret.is-typing {
+  animation: noveraCaretBlink 520ms steps(1) 4 forwards;
+}
+
+.swipe-card {
+  transition:
+    border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+  will-change: border-radius, transform, opacity;
+}
+
+.swipe-card img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-card.is-active img {
+  transform: scale(1.04);
+}
+
+.bg-card-reactive {
+  transition:
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-card-reactive.is-lit {
+  border-color: rgba(212, 212, 212, 0.42);
+  box-shadow: 0 14px 40px -14px rgba(255, 255, 255, 0.1);
+}
+
+/* Full-Screen White Studio Intro -> Continuous Unbroken N&V Sweep -> Model Rise -> Settle into Hero */
+@keyframes noveraNvStampReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.9;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.novera-nv-ink-img {
+  clip-path: inset(0 100% 0 0);
+  animation: noveraNvStampReveal 780ms cubic-bezier(0.32, 0, 0.2, 1) 40ms forwards;
+  will-change: clip-path, opacity;
+}
+
+.novera-fs-backdrop {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fafaf9 62%, #efefef 100%);
+  transition: opacity 920ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.novera-fs-backdrop.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.novera-fs-nv-wrap {
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1050ms cubic-bezier(0.18, 1, 0.3, 1);
+}
+
+.novera-fs-nv-wrap.is-behind {
+  transform: translateY(-22px) scale(0.95);
+  opacity: 0.28;
+}
+
+.novera-fs-nv-wrap.is-gone {
+  transform: translateY(-34px) scale(0.9);
+  opacity: 0;
+}
+
+.novera-fs-model {
+  will-change: top, left, width, height, transform, opacity, border-radius;
+}
+
+.novera-hero-scrim {
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.novera-hero-step {
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.novera-hero-step.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.novera-hero-step.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Studio-gray shimmer placeholder & smooth image reveal */
+@keyframes noveraShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.novera-img-shimmer {
+  background-color: #19191b;
+  overflow: hidden;
+}
+
+.novera-img-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.055) 45%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.055) 55%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-100%);
+  animation: noveraShimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.novera-img-fade {
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.novera-img-fade.is-loaded {
+  opacity: 1;
+}
+
+/* Smooth scroll-reveal transition for cards and sections */
+.novera-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.novera-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Below-the-fold rendering optimization */
+.cv-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.cv-auto-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 460px;
+}
+
+.cv-auto-grid-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 290px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2,
+  .novera-page-enter,
+  .novera-page-enter main > section,
+  .novera-page-enter main > nav,
+  .swipe-card,
+  .swipe-card img,
+  .bg-card-reactive,
+  .novera-brand-char,
+  .novera-brand-caret,
+  .novera-nv-ink-img,
+  .novera-fs-backdrop,
+  .novera-fs-nv-wrap,
+  .novera-fs-stage,
+  .novera-hero-scrim,
+  .novera-hero-step,
+  .novera-img-fade,
+  .novera-reveal {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+  .novera-img-shimmer::after {
+    animation: none !important;
+    display: none !important;
+  }
+  .novera-brand-caret {
+    display: none !important;
+  }
+}
